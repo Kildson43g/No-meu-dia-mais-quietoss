@@ -1,0 +1,98 @@
+line.textContent
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos meus dias mais quietos</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000;
+      color: #f5f5f5;
+      font-family: "Georgia", serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+    }
+
+    p {
+      max-width: 700px;
+      text-align: center;
+      line-height: 1.6;
+      font-size: 1.2em;
+      margin: 15px;
+      opacity: 0;
+      animation: fadeInText 2s forwards;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 1em;
+      opacity: 0;
+      animation: fadeIn 2s 20s forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInText {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Nos meus dias mais quietos</h1>
+
+  <div id="poem"></div>
+
+  <footer>— Para Pyetra 💫</footer>
+
+  <script>
+    const verses = [
+      "Tem dias que o silêncio pesa, e tudo parece igual demais.",
+      "Mas aí eu lembro de ti — do jeito leve que tu fala, do teu sorriso que parece acalmar até o caos.",
+      "É engraçado, porque eu nunca fui de acreditar que alguém podia mudar o tom dos meus dias.",
+      "Mas tu fez isso, sem perceber.",
+      "",
+      "Tem algo na tua presença que me traz paz,",
+      "um tipo de calma que não vem do mundo lá fora,",
+      "vem de dentro, quando eu penso em ti.",
+      "E mesmo nos dias em que tudo parece distante,",
+      "saber que tu existe já muda o jeito que o dia termina.",
+      "",
+      "Eu nunca tive uma cor favorita — até ver teus olhos.",
+      "A partir daquele momento, se me perguntarem,",
+      "eu digo: é a cor de quando ela me olha.",
+      "",
+      "Não sei se isso é amor, destino ou só o tempo brincando comigo.",
+      "Mas sei que contigo, até o silêncio tem sentido.",
+      "E se um dia eu te disser que gosto de ti,",
+      "é porque já pensei mil vezes em como seria te perder,",
+      "e percebi que não quero isso pra mim."
+    ];
+
+    const container = document.getElementById("poem");
+
+    verses.forEach((text, i) => {
+      const line = document.createElement("p");
+      line.textContent = text;
+      line.style.animationDelay = `${i * 2}s`;
+      container.appendChild(line);
+    });
+  </script>
+</body>
+</html>
